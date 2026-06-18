@@ -1,0 +1,15 @@
+# Large challenge data — place locally, do not commit
+data/candidates.jsonl
+data/candidates.jsonl.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Outputs / scratch
+outputs/
+*.log
+.DS_Store

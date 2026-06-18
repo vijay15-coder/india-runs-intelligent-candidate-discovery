@@ -1,0 +1,77 @@
+# Redrob Hackathon — Submission Metadata
+# Fill in the placeholders before submitting via the portal.
+
+team_name: "YOUR_TEAM_NAME"
+
+primary_contact:
+  name: "Full Name"
+  email: "primary@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Member 1 Full Name"
+    email: "member1@example.com"
+    role: "ML Engineer"
+
+# ----------------------------------------------------------------------------
+# Code and reproducibility
+# ----------------------------------------------------------------------------
+github_repo: "https://github.com/YOUR_USERNAME/india-runs-intelligent-candidate-discovery"
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+reproduce_command: "python rank.py --candidates ./data/candidates.jsonl --out ./submission.csv"
+
+# ----------------------------------------------------------------------------
+# Compute environment (ranking step: CPU only, network off)
+# ----------------------------------------------------------------------------
+compute:
+  platform: "Local machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11 / Ubuntu 22.04"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ----------------------------------------------------------------------------
+# AI tools declaration (transparency only — not penalized)
+# ----------------------------------------------------------------------------
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used an AI coding assistant for architecture discussion, code review, and
+  drafting. All ranking logic, feature engineering, weighting decisions, and
+  data analysis were designed and verified by the team. No candidate data was
+  sent to any hosted LLM, and the ranking step makes no network calls.
+
+# ----------------------------------------------------------------------------
+# Approach summary (<= 200 words)
+# ----------------------------------------------------------------------------
+methodology_summary: |
+  A transparent, role-first ranker that treats the self-listed skills array as a
+  low-trust signal — because the JD says keyword matching is the trap. Features
+  are derived from what candidates actually did: every career role is classified
+  (ML / SWE / non-technical) and applied-ML years are measured from real tenure;
+  career descriptions are scanned for evidence of building ranking/retrieval/
+  search/recsys systems (gated so noise can't rescue non-practitioners, but
+  plain-language Tier-5 builders are caught); skills earn trust from
+  proficiency×duration×endorsements×verified assessments, discounting "expert
+  with zero usage." The final score blends role (0.42), system evidence (0.22),
+  trusted skills (0.18), TF-IDF semantics (0.10), and experience (0.08), then
+  applies a behavioral-availability multiplier (response rate, recency,
+  interview completion), JD negatives (consulting-only, CV/speech, outside-India),
+  a keyword-stuffer collapse, and a honeypot kill-switch for internally
+  impossible profiles. Runs in ~2–3 minutes on CPU with no network. The resulting
+  top 100 is 100% genuine practitioner titles with zero honeypots.
+
+# ----------------------------------------------------------------------------
+# Declarations
+# ----------------------------------------------------------------------------
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

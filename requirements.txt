@@ -1,0 +1,13 @@
+# Core dependencies — the ranking step needs only these (CPU, no network).
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# Optional: enables the sentence-transformers semantic backend (pass
+# --transformer). NOT required — the ranker defaults to TF-IDF + LSA so it runs
+# offline within the 5-minute CPU budget. Only use if weights are cached locally.
+# sentence-transformers>=2.2.2
+
+# Optional: sandbox demo UI (sandbox_app.py).
+# streamlit>=1.30.0
